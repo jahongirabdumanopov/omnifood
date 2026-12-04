@@ -1,0 +1,9 @@
+.DS_Store
+
+# Font Awesome: the site only needs css/ and webfonts/
+fontawesome-free-6.5.2-web/js/
+fontawesome-free-6.5.2-web/less/
+fontawesome-free-6.5.2-web/metadata/
+fontawesome-free-6.5.2-web/scss/
+fontawesome-free-6.5.2-web/sprites/
+fontawesome-free-6.5.2-web/svgs/

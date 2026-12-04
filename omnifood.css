@@ -8,11 +8,23 @@ html{
     overflow-x: hidden;
     scroll-behavior: smooth;
 }
+img{
+    max-width: 100%;
+}
+/* keep section headings visible below the sticky header */
+[id]{
+    scroll-margin-top: 80px;
+}
+*:focus-visible{
+    outline: 3px solid rgba(230, 126, 34, 0.6);
+    outline-offset: 4px;
+}
 body{
     font-family:  sans-serif;
     line-height: 1;
     font-weight: 400;
-    color: #555; 
+    color: #555;
+    background-color: #fff;
     overflow-x: hidden;
     
 }
@@ -21,7 +33,7 @@ body{
 .sticky .header{
     position: fixed;
     top: 0;
-    bottom: 0;
+    left: 0;
     width: 100%;
     background-color: white;
     opacity: 0.95;
@@ -42,14 +54,14 @@ body{
     gap: 96px;
     align-items: center;
 }
- .sticky .section-hero {
-    background-color: #fdf2e9;
-    padding:48px 0 96px 0;
+/* the header leaves the page flow when it becomes sticky:
+   add its height back so the page does not jump */
+.sticky .section-hero {
     margin-top: 96px;
-    
 }
 .section-hero{
     background-color: #fdf2e9;
+    padding: 48px 0 96px 0;
 }
 .heading-primary{
     font-size: 52px;
@@ -58,7 +70,6 @@ body{
     color: #333;
     letter-spacing: -0.5px;
     margin-bottom: 32px;
-    margin-top: 100px;
 }
 
 .hero-description{
@@ -116,6 +127,7 @@ body{
 
 .delivered-imgs{
     display: flex;
+    flex-shrink: 0;
 }
 
 .delivered-imgs img{
@@ -139,7 +151,7 @@ body{
 }
 .logo{
     height: 22px;
-    background-color: none;
+    display: block;
 }
 
 .header{
@@ -174,7 +186,8 @@ body{
     color: #cf711f;
 }
 
- .main-nav-list .nav1:link{
+.main-nav-list .nav1:link,
+.main-nav-list .nav1:visited{
     color: white;
     background-color: #e67e22;
     padding: 12px 24px;
@@ -184,7 +197,12 @@ body{
     font-weight: 500;
     display: inline-block;
     transition: all 0.3s;
-} 
+}
+.main-nav-list .nav1:hover,
+.main-nav-list .nav1:active{
+    color: white;
+    background-color: #cf711f;
+}
 
 
 
@@ -194,6 +212,9 @@ body{
     background: none;
     cursor: pointer;
     border: none;
+    width: auto;
+    padding: 0;
+    box-shadow: none;
 
     display: none;
 }
@@ -201,6 +222,9 @@ body{
     height: 48px;
     width: 48px;
     color: #333;
+    font-size: 32px;
+    line-height: 48px;
+    text-align: center;
 }
 .btn-mobile-nav .fa-xmark {
     display: none;
@@ -267,12 +291,11 @@ body{
 .step-img{
     width: 220px;
     height: 420px;
-    text-align: center;
+    object-fit: contain;
 }
 .step-text-box h1{
     color: #ddd;
     font-size: 75px;
-    visibility: inherit;
     font-weight: 600;
     margin-bottom: 12px;
 }
@@ -331,16 +354,17 @@ body{
     margin-bottom: 32px;
     background-color: #fff;
     box-shadow: 0 24px 48px rgba(0, 0, 0, 0.075);
+    overflow: hidden;
+    padding-bottom: 16px;
+    transition: all 0.4s;
 }
 .meals2 .vegan:hover{
-    overflow: hidden;
-    transition: all 0.4s;
-    transform: translate(0px 0px 1.1px);
+    transform: translateY(-12px);
+    box-shadow: 0 32px 64px rgba(0, 0, 0, 0.06);
 }
 .vegan img{
     width: 100%;
-    max-width: 400px;
-    border-radius: 11px 11px 0 0;
+    display: block;
 }
  i{
     color: #cf711f;
@@ -442,6 +466,9 @@ body{
     padding:  16px;
     gap: 15px ;
 
+}
+.gallery{
+    overflow: hidden;
 }
 .gallery img{
     width: 100%;
@@ -554,6 +581,10 @@ body{
     margin-bottom: 38px;
 }
 
+.ul .not-included,
+.ul .not-included i{
+    color: #aaa;
+}
 .ul{
     display: flex;
     /* align-items: center; */
@@ -564,7 +595,9 @@ body{
     
 }
 
-.starter button{
+.starter .btn-plan{
+    display: inline-block;
+    text-decoration: none;
     text-align: center;
     margin-top: 48px;
     background-color: #e67e22;
@@ -576,7 +609,7 @@ body{
     cursor: pointer;
 }
 
-.starter button:hover{
+.starter .btn-plan:hover{
     transition: all 0.2s;
     opacity: 0.9;
     background-color: #c4600a;
@@ -594,6 +627,7 @@ body{
     display: grid;
     grid-template-columns: repeat(4 ,1fr);
     column-gap: 48px;
+    row-gap: 48px;
     padding: 35px;
 }
 
@@ -659,7 +693,9 @@ form label{
     font-weight: 500;
     margin-bottom: 12px;
 }
-form input,select,button{
+form input,
+form select,
+form button{
     width: 100%;
     padding: 12px;
     font-size: 18px;
@@ -682,13 +718,22 @@ form button:hover{
     transition: 0.2s all;
     color: #333;
 }
-form input,select:active{
-    transition: all 0.1s;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) ;
+form input::placeholder{
+    color: #aaa;
+}
+form input:focus,
+form select:focus{
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(253, 242, 233, 0.5);
+}
+.form-message{
+    grid-column: 1 / -1;
+    font-size: 18px;
+    font-weight: 600;
 }
 
 .firstimg{
-    background-image:  url(/img/images.jpeg);
+    background-image:  url(img/images.jpeg);
     background-size: cover;
     background-position: center;
 }
@@ -732,6 +777,9 @@ footer{
 .twitter1 a{
     transition: all 0.5s;
 }
+.twitter1 .media a:hover i{
+    color: #45260a;
+}
 
 .twitter{
     display: flex;
@@ -743,9 +791,13 @@ footer{
     font-size: 18px;
     font-weight: 500;
 }
-.twitter p{
+.twitter address{
+    font-style: normal;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #767676;
     margin-bottom: 24px;
-    width: 250px;
+    max-width: 250px;
 }
 .twitter a{
     color: #767676;
@@ -765,12 +817,7 @@ footer{
     gap: 24px;
     list-style: none;
 }
-.twitter li{
+.twitter li a{
     font-size: 16px;
-    color: #767676;
-    transition: all 0.3s;
-    text-transform: capitalize  ;
+    margin-bottom: 0;
 }
-
-
-
